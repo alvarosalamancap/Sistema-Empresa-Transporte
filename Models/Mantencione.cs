@@ -6,5 +6,5 @@ public partial class Mantencione
     public int CamionId { get; set; }
     public DateTime Fecha { get; set; }
     public string? Observacion { get; set; }
-    public virtual Camione Camion { get; set; } = null!;
+    public virtual Camione? Camion { get; set; }
 }

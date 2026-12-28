@@ -1,40 +1,69 @@
 ﻿@page
 @model bodega.Pages.ListadoCamionesModel
+@{
+    ViewData["Title"] = "Listado de camiones";
+}
 
-<div class="text-center">
-    <h1 class="display-4">Listado de Camiones</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h2 mb-0">Listado de camiones</h1>
+    <a class="btn btn-success" asp-page="/RegistrarViaje">Registrar viaje</a>
 </div>
 
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Marca</th>
-            <th>Modelo</th>
-            <th>Año</th>
-            <th>Kilometraje</th>
-            <th>Estado</th>
-            <th>Acciones</th> <!-- Nueva columna de acciones -->
-        </tr>
-    </thead>
-    <tbody>
+@if (Model.ListaCamiones.Count == 0)
+{
+    <div class="alert alert-info">No hay camiones registrados en la base de datos.</div>
+}
+else
+{
+    <div class="d-md-none">
         @foreach (var camion in Model.ListaCamiones)
         {
-            <tr>
-                <td>@camion.Id</td>
-                <td>@camion.Marca</td>
-                <td>@camion.Modelo</td>
-                <td>@camion.Anio</td>
-                <td>@camion.Kilometraje</td>
-                <td>@camion.Estado</td>
-                <td>
-                    <!-- Botón que redirige a la página de edición -->
-                    <a class="btn btn-primary" href="/ListarMantenciones/@camion.Id">Ver Mantenciones</a>
-                    <a class="btn btn-success" href="/AgregarMantencion/@camion.Id">Agregar Mantención</a>
-                    <a class="btn btn-warning" href="/EditarCamion/@camion.Id">Editar</a>
-                </td>
-            </tr>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="h5">@camion.Marca @camion.Modelo</h2>
+                    <p class="mb-1">Año @camion.Anio · @camion.Kilometraje.ToString("N0") km</p>
+                    <p class="mb-3"><strong>@camion.Estado</strong></p>
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-primary" asp-page="/ListarMantenciones" asp-route-camionId="@camion.Id">Ver mantenciones</a>
+                        <a class="btn btn-success" asp-page="/AgregarMantencion" asp-route-camionId="@camion.Id">Agregar mantención</a>
+                        <a class="btn btn-warning" asp-page="/EditarCamion" asp-route-id="@camion.Id">Editar</a>
+                    </div>
+                </div>
+            </div>
         }
-    </tbody>
-</table>
+    </div>
 
+    <div class="table-responsive d-none d-md-block">
+        <table class="table table-bordered table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Año</th>
+                    <th>Kilometraje</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var camion in Model.ListaCamiones)
+                {
+                    <tr>
+                        <td>@camion.Id</td>
+                        <td>@camion.Marca</td>
+                        <td>@camion.Modelo</td>
+                        <td>@camion.Anio</td>
+                        <td>@camion.Kilometraje.ToString("N0")</td>
+                        <td>@camion.Estado</td>
+                        <td class="d-flex flex-wrap gap-1">
+                            <a class="btn btn-sm btn-primary" asp-page="/ListarMantenciones" asp-route-camionId="@camion.Id">Ver mantenciones</a>
+                            <a class="btn btn-sm btn-success" asp-page="/AgregarMantencion" asp-route-camionId="@camion.Id">Agregar mantención</a>
+                            <a class="btn btn-sm btn-warning" asp-page="/EditarCamion" asp-route-id="@camion.Id">Editar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

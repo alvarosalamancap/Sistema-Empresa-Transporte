@@ -19,9 +19,8 @@ namespace bodega.Models
         [Required]
         public string destino { get; set; }
 
-        [Required]
-        public string estado { get; set; }
+        public string estado { get; set; } = string.Empty;
 
-        public virtual Camione camion { get; set; }
+        public virtual Camione? camion { get; set; }
     }
 }
