@@ -1,69 +1,84 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    bool IsActive(params string[] pages) =>
+        pages.Any(page => string.Equals(page, currentPage, StringComparison.OrdinalIgnoreCase));
+}
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Empresa de transporte</title>
+    <title>@ViewData["Title"] · Empresa de transporte</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/bodega.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand fw-semibold" asp-area="" asp-page="/Index">Empresa de transporte</a>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="app-shell" id="app-shell">
+        <div class="nav-backdrop" data-nav-close></div>
+        <aside class="app-sidebar" id="navegacion">
+            <a class="brand" asp-page="/Index">
+                <span class="brand-mark" aria-hidden="true">E</span>
+                <span class="brand-copy">
+                    <span class="brand-kicker">Operación de flota</span>
+                    <span class="brand-name">Empresa de transporte</span>
+                </span>
+            </a>
 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Inicio</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/ListadoCamiones">Camiones</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/AgregarCamion">Agregar camión</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/ListarViajes">Viajes</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/RegistrarViaje">Registrar viaje</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacidad</a>
-                        </li>
+            <nav aria-label="Principal">
+                <div class="nav-group">
+                    <p class="nav-label">Mesa</p>
+                    <ul class="nav-list">
+                        <li><a class="@(IsActive("/Index") ? "is-active" : null)" asp-page="/Index">Inicio</a></li>
                     </ul>
                 </div>
+                <div class="nav-group">
+                    <p class="nav-label">Flota</p>
+                    <ul class="nav-list">
+                        <li><a class="@(IsActive("/ListadoCamiones", "/EditarCamion", "/ListarMantenciones", "/AgregarMantencion") ? "is-active" : null)" asp-page="/ListadoCamiones">Camiones</a></li>
+                        <li><a class="@(IsActive("/AgregarCamion") ? "is-active" : null)" asp-page="/AgregarCamion">Agregar camión</a></li>
+                    </ul>
+                </div>
+                <div class="nav-group">
+                    <p class="nav-label">Transporte</p>
+                    <ul class="nav-list">
+                        <li><a class="@(IsActive("/ListarViajes", "/ActualizarViaje") ? "is-active" : null)" asp-page="/ListarViajes">Viajes</a></li>
+                        <li><a class="@(IsActive("/RegistrarViaje") ? "is-active" : null)" asp-page="/RegistrarViaje">Registrar viaje</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-foot">
+                Mantención y despacho sobre la misma flota.
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+        </aside>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <a class="brand" asp-page="/Index">
+                    <span class="brand-mark" aria-hidden="true">E</span>
+                    <span class="brand-name">Empresa de transporte</span>
+                </a>
+                <button class="nav-toggle" type="button" data-nav-toggle aria-controls="navegacion" aria-expanded="false">
+                    Menú
+                </button>
+            </header>
+
+            <main id="contenido" class="app-content" role="main">
+                @RenderBody()
+            </main>
+
+            <footer class="app-footer">
+                &copy; 2025 · Alvaro Salamanca · Maria Guarda · Andrew Morales
+                · <a asp-page="/Privacy">Privacidad</a>
+            </footer>
+        </div>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - Desarrollado por Alvaro Salamanca - Maria Guarda - Andrew Morales <a asp-area="" asp-page="/Privacy"></a>
-        </div>
-    </footer>
-
-    <!-- Scripts principales -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-
-    <!-- Scripts de validación del lado del cliente -->
-    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/dist/jquery.validate.unobtrusive.min.js"></script>
-
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

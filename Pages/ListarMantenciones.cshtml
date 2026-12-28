@@ -1,34 +1,53 @@
 ﻿@page "{camionId:int}"
 @model MantencionCamiones.Pages.ListarMantencionesModel
 @{
-    ViewData["Title"] = "Mantenciones del Camión";
+    ViewData["Title"] = "Mantenciones";
 }
 
-<h2>Mantenciones para Camión @Model.Camion.Marca @Model.Camion.Modelo</h2>
+<header class="page-head">
+    <div>
+        <p class="page-kicker">Mantención</p>
+        <h1 class="page-title">@Model.Camion.Marca @Model.Camion.Modelo</h1>
+        <p class="page-lead">Historial de trabajos registrados para la unidad @Model.Camion.Id.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-secondary" asp-page="/ListadoCamiones">Volver a la flota</a>
+        <a class="btn btn-primary" asp-page="/AgregarMantencion" asp-route-camionId="@Model.Camion.Id">Nueva mantención</a>
+    </div>
+</header>
 
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>Fecha</th>
-            <th>Observación</th>
-        </tr>
-    </thead>
-    <tbody>
-        @if (Model.Mantenciones.Count == 0)
-        {
-            <tr><td colspan="2">No hay mantenciones registradas.</td></tr>
-        }
-        else
-        {
-            @foreach (var m in Model.Mantenciones)
-            {
+@if (TempData["MensajeExito"] is string mensajeExito)
+{
+    <div class="notice notice-ok">@mensajeExito</div>
+}
+
+@if (Model.Mantenciones.Count == 0)
+{
+    <div class="empty-state">
+        <h2>Sin mantenciones registradas</h2>
+        <p>Cuando se registre un trabajo, aparecerá en este historial.</p>
+        <a class="btn btn-primary" asp-page="/AgregarMantencion" asp-route-camionId="@Model.Camion.Id">Agregar mantención</a>
+    </div>
+}
+else
+{
+    <div class="ledger-wrap">
+        <table class="ledger">
+            <thead>
                 <tr>
-                    <td>@m.Fecha.ToShortDateString()</td>
-                    <td>@m.Observacion</td>
+                    <th>Fecha</th>
+                    <th>Observación</th>
                 </tr>
-            }
-        }
-    </tbody>
-</table>
-
-<a asp-page="/ListadoCamiones" class="btn btn-secondary">Volver al listado</a>
+            </thead>
+            <tbody>
+                @foreach (var mantencion in Model.Mantenciones)
+                {
+                    <tr>
+                        <td class="num">@mantencion.Fecha.ToString("dd MMM yyyy")</td>
+                        <td>@(string.IsNullOrWhiteSpace(mantencion.Observacion) ? "Sin observación" : mantencion.Observacion)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

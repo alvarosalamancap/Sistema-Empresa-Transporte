@@ -1,51 +1,52 @@
 ﻿@page
 @model bodega.Pages.ListadoCamionesModel
 @{
-    ViewData["Title"] = "Listado de camiones";
+    ViewData["Title"] = "Camiones";
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h2 mb-0">Listado de camiones</h1>
-    <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-primary" asp-page="/AgregarCamion">Agregar camión</a>
-        <a class="btn btn-success" asp-page="/RegistrarViaje">Registrar viaje</a>
+<header class="page-head">
+    <div>
+        <p class="page-kicker">Flota</p>
+        <h1 class="page-title">Camiones</h1>
+        <p class="page-lead">Consulta el estado de cada unidad, su kilometraje y el historial de mantenciones.</p>
     </div>
-</div>
+    <div class="page-actions">
+        <a class="btn btn-secondary" asp-page="/RegistrarViaje">Registrar viaje</a>
+        <a class="btn btn-primary" asp-page="/AgregarCamion">Agregar camión</a>
+    </div>
+</header>
 
 @if (Model.ListaCamiones.Count == 0)
 {
-    <div class="alert alert-info">
-        No hay camiones registrados en la base de datos.
-        <a asp-page="/AgregarCamion">Agregar el primero</a>.
+    <div class="empty-state">
+        <h2>No hay camiones registrados</h2>
+        <p>Agrega la primera unidad para comenzar a controlar la flota.</p>
+        <a class="btn btn-primary" asp-page="/AgregarCamion">Agregar camión</a>
     </div>
 }
 else
 {
-    <div class="d-md-none">
+    <div class="stack-list">
         @foreach (var camion in Model.ListaCamiones)
         {
-            <div class="card mb-3">
-                <div class="card-body">
-                    <h2 class="h5">@camion.Marca @camion.Modelo</h2>
-                    <p class="mb-1">Año @camion.Anio · @camion.Kilometraje.ToString("N0") km</p>
-                    <p class="mb-3"><strong>@camion.Estado</strong></p>
-                    <div class="d-grid gap-2">
-                        <a class="btn btn-primary" asp-page="/ListarMantenciones" asp-route-camionId="@camion.Id">Ver mantenciones</a>
-                        <a class="btn btn-success" asp-page="/AgregarMantencion" asp-route-camionId="@camion.Id">Agregar mantención</a>
-                        <a class="btn btn-warning" asp-page="/EditarCamion" asp-route-id="@camion.Id">Editar</a>
-                    </div>
+            <article class="stack-card">
+                <h2>@camion.Marca @camion.Modelo</h2>
+                <p class="muted">Unidad @camion.Id · Año @camion.Anio · @camion.Kilometraje.ToString("N0") km</p>
+                <p><partial name="_Estado" model="camion.Estado" /></p>
+                <div class="row-actions">
+                    <a class="btn btn-secondary btn-sm" asp-page="/ListarMantenciones" asp-route-camionId="@camion.Id">Mantenciones</a>
+                    <a class="btn btn-secondary btn-sm" asp-page="/AgregarMantencion" asp-route-camionId="@camion.Id">Nueva mantención</a>
+                    <a class="btn btn-primary btn-sm" asp-page="/EditarCamion" asp-route-id="@camion.Id">Editar</a>
                 </div>
-            </div>
+            </article>
         }
     </div>
 
-    <div class="table-responsive d-none d-md-block">
-        <table class="table table-bordered table-striped align-middle">
+    <div class="ledger-wrap ledger-desktop">
+        <table class="ledger">
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Marca</th>
-                    <th>Modelo</th>
+                    <th>Unidad</th>
                     <th>Año</th>
                     <th>Kilometraje</th>
                     <th>Estado</th>
@@ -56,16 +57,19 @@ else
                 @foreach (var camion in Model.ListaCamiones)
                 {
                     <tr>
-                        <td>@camion.Id</td>
-                        <td>@camion.Marca</td>
-                        <td>@camion.Modelo</td>
-                        <td>@camion.Anio</td>
-                        <td>@camion.Kilometraje.ToString("N0")</td>
-                        <td>@camion.Estado</td>
-                        <td class="d-flex flex-wrap gap-1">
-                            <a class="btn btn-sm btn-primary" asp-page="/ListarMantenciones" asp-route-camionId="@camion.Id">Ver mantenciones</a>
-                            <a class="btn btn-sm btn-success" asp-page="/AgregarMantencion" asp-route-camionId="@camion.Id">Agregar mantención</a>
-                            <a class="btn btn-sm btn-warning" asp-page="/EditarCamion" asp-route-id="@camion.Id">Editar</a>
+                        <td>
+                            <div class="unit-name">@camion.Marca @camion.Modelo</div>
+                            <div class="unit-meta">ID @camion.Id</div>
+                        </td>
+                        <td class="num">@camion.Anio</td>
+                        <td class="num">@camion.Kilometraje.ToString("N0") km</td>
+                        <td><partial name="_Estado" model="camion.Estado" /></td>
+                        <td>
+                            <div class="row-actions">
+                                <a class="btn btn-quiet btn-sm" asp-page="/ListarMantenciones" asp-route-camionId="@camion.Id">Mantenciones</a>
+                                <a class="btn btn-quiet btn-sm" asp-page="/AgregarMantencion" asp-route-camionId="@camion.Id">Nueva</a>
+                                <a class="btn btn-secondary btn-sm" asp-page="/EditarCamion" asp-route-id="@camion.Id">Editar</a>
+                            </div>
                         </td>
                     </tr>
                 }

@@ -1,0 +1,19 @@
+@model string
+@{
+    var estado = Model ?? string.Empty;
+    var css = estado switch
+    {
+        "Disponible" or "Terminado" => "status status-ok",
+        "EnViaje" or "Iniciado" => "status status-trip",
+        "Malo" => "status status-bad",
+        "EnReparación" => "status status-repair",
+        _ => "status"
+    };
+    var etiqueta = estado switch
+    {
+        "EnViaje" => "En viaje",
+        "EnReparación" => "En reparación",
+        _ => estado
+    };
+}
+<span class="@css">@etiqueta</span>

@@ -1,5 +1,10 @@
+using System.Globalization;
 using MantencionCamiones.Models; // Ajusta al namespace correcto según tu proyecto
 using Microsoft.EntityFrameworkCore;
+
+var cultura = new CultureInfo("es-CL");
+CultureInfo.DefaultThreadCurrentCulture = cultura;
+CultureInfo.DefaultThreadCurrentUICulture = cultura;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +24,13 @@ builder.Services.AddRazorPages()
     });
 
 var app = builder.Build();
+
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new Microsoft.AspNetCore.Localization.RequestCulture(cultura),
+    SupportedCultures = [cultura],
+    SupportedUICultures = [cultura]
+});
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
