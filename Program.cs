@@ -7,7 +7,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<TransporteContext>(options =>
     options.UseMySQL(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages()
+    .AddMvcOptions(options =>
+    {
+        var messages = options.ModelBindingMessageProvider;
+        messages.SetValueMustBeANumberAccessor(_ => "Ingresa un número.");
+        messages.SetAttemptedValueIsInvalidAccessor((value, _) => $"El valor '{value}' no es válido.");
+        messages.SetMissingBindRequiredValueAccessor(_ => "Este campo es obligatorio.");
+        messages.SetValueMustNotBeNullAccessor(_ => "Este campo es obligatorio.");
+        messages.SetMissingKeyOrValueAccessor(() => "Este campo es obligatorio.");
+    });
 
 var app = builder.Build();
 

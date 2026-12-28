@@ -6,12 +6,18 @@
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h1 class="h2 mb-0">Listado de camiones</h1>
-    <a class="btn btn-success" asp-page="/RegistrarViaje">Registrar viaje</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" asp-page="/AgregarCamion">Agregar camión</a>
+        <a class="btn btn-success" asp-page="/RegistrarViaje">Registrar viaje</a>
+    </div>
 </div>
 
 @if (Model.ListaCamiones.Count == 0)
 {
-    <div class="alert alert-info">No hay camiones registrados en la base de datos.</div>
+    <div class="alert alert-info">
+        No hay camiones registrados en la base de datos.
+        <a asp-page="/AgregarCamion">Agregar el primero</a>.
+    </div>
 }
 else
 {

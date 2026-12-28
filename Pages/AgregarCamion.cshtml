@@ -1,0 +1,53 @@
+@page
+@model MantencionCamiones.Pages.AgregarCamionModel
+@using MantencionCamiones.Models
+@{
+    ViewData["Title"] = "Agregar camión";
+}
+
+<h1>Agregar camión</h1>
+
+<form method="post" class="mt-3">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Camion.Marca" class="form-label">Marca</label>
+        <input asp-for="Camion.Marca" class="form-control" maxlength="50" />
+        <span asp-validation-for="Camion.Marca" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Camion.Modelo" class="form-label">Modelo</label>
+        <input asp-for="Camion.Modelo" class="form-control" maxlength="50" />
+        <span asp-validation-for="Camion.Modelo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Camion.Anio" class="form-label">Año</label>
+        <input asp-for="Camion.Anio" class="form-control" type="number" min="1980" max="2100" />
+        <span asp-validation-for="Camion.Anio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Camion.Kilometraje" class="form-label">Kilometraje</label>
+        <input asp-for="Camion.Kilometraje" class="form-control" type="number" min="0" />
+        <span asp-validation-for="Camion.Kilometraje" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Camion.Estado" class="form-label">Estado</label>
+        <select asp-for="Camion.Estado" class="form-select">
+            <option value="@EstadosCamion.Disponible">Disponible</option>
+            <option value="@EstadosCamion.Malo">Malo</option>
+            <option value="@EstadosCamion.EnReparacion">EnReparación</option>
+        </select>
+        <span asp-validation-for="Camion.Estado" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar camión</button>
+    <a asp-page="/ListadoCamiones" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

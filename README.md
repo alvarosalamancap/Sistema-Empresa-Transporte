@@ -23,6 +23,7 @@ La empresa posee una flota de camiones para realizar viajes entre distintas ciud
 ### Sistema de Mantención de Camiones
 
 - Listar camiones
+- Agregar camiones
 - Modificar estado del camión
 - Actualizar kilometraje
 - Registrar mantenciones
