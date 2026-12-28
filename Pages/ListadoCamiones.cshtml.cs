@@ -1,18 +1,26 @@
-using MantencionCamiones.Models;// o MantencionCamiones.Models, según como tengas tu proyecto
+using MantencionCamiones.Models;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Collections.Generic;
-using System.Linq;
+using Microsoft.EntityFrameworkCore;
 
 namespace bodega.Pages
 {
     public class ListadoCamionesModel : PageModel
     {
-        public List<Camione> ListaCamiones { get; set; } = new List<Camione>();
+        private readonly TransporteContext _context;
 
-        public void OnGet()
+        public ListadoCamionesModel(TransporteContext context)
         {
-            using var context = new TransporteContext();
-            ListaCamiones = context.Camiones.OrderBy(x => x.Marca).ToList();
+            _context = context;
+        }
+
+        public List<Camione> ListaCamiones { get; set; } = new();
+
+        public async Task OnGetAsync()
+        {
+            ListaCamiones = await _context.Camiones
+                .OrderBy(x => x.Marca)
+                .ThenBy(x => x.Modelo)
+                .ToListAsync();
         }
     }
 }

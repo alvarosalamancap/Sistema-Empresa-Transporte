@@ -44,6 +44,17 @@ public class RegistrarViajeModel : PageModel
 
         Console.WriteLine($"Valores recibidos - camionId: {viaje.camion_id}, destino: {viaje.destino}, fecha: {viaje.fecha}");
 
+        viaje.destino = viaje.destino?.Trim() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(viaje.destino))
+        {
+            ModelState.AddModelError("viaje.destino", "Indica el destino del viaje.");
+        }
+
+        if (viaje.camion_id <= 0)
+        {
+            ModelState.AddModelError("viaje.camion_id", "Selecciona un camión disponible.");
+        }
+
         if (!ModelState.IsValid)
         {
             Console.WriteLine("ERROR: ModelState no es válido");
@@ -52,7 +63,7 @@ public class RegistrarViajeModel : PageModel
         }
 
         var camion = await _context.Camiones
-            .FirstOrDefaultAsync(c => c.Id == viaje.camion_id && c.Estado == "Disponible");
+            .FirstOrDefaultAsync(c => c.Id == viaje.camion_id && c.Estado == EstadosCamion.Disponible);
 
         if (camion == null)
         {
@@ -62,12 +73,12 @@ public class RegistrarViajeModel : PageModel
             return Page();
         }
 
-        viaje.estado = "Iniciado";
+        viaje.estado = EstadosViaje.Iniciado;
 
         Console.WriteLine("Agregando viaje a la base de datos...");
         _context.viaje.Add(viaje);
 
-        camion.Estado = "EnViaje";
+        camion.Estado = EstadosCamion.EnViaje;
         Console.WriteLine($"Cambiando estado del camión {camion.Id} a 'EnViaje'");
 
         await _context.SaveChangesAsync();
@@ -80,7 +91,7 @@ public class RegistrarViajeModel : PageModel
     {
         Console.WriteLine("Cargando lista de camiones disponibles...");
         CamionesDisponibles = await _context.Camiones
-            .Where(c => c.Estado == "Disponible")
+            .Where(c => c.Estado == EstadosCamion.Disponible)
             .Select(c => new SelectListItem
             {
                 Value = c.Id.ToString(),

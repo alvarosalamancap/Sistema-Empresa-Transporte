@@ -12,15 +12,15 @@
         margin: 0;
     }
 
-    header {
+    .home-hero {
         background-color: #003366;
         color: white;
-        padding: 30px 0;
+        padding: 30px 16px;
         text-align: center;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     }
 
-        header h1 {
+        .home-hero h1 {
             margin: 0;
             font-size: 2.5rem;
         }
@@ -63,19 +63,20 @@
         }
 
     @@media (max-width: 600px) {
-        .btn-custom
+        .btn-custom {
+            width: 80%;
+            font-size: 16px;
+        }
 
-    {
-        width: 80%;
-        font-size: 16px;
-    }
-
+        .home-hero h1 {
+            font-size: 1.8rem;
+        }
     }
 </style>
 
-<header>
+<section class="home-hero">
     <h1>Sistema de Mantención de Camiones</h1>
-</header>
+</section>
 
 <div class="main-content">
     <h2>Bienvenido al sistema</h2>

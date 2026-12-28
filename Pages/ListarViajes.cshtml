@@ -1,37 +1,62 @@
-﻿
-
-@page
+﻿@page
 @model ListarViajesModel
+@{
+    ViewData["Title"] = "Lista de viajes";
+}
 
-<h2>Lista de Viajes</h2>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="mb-0">Lista de viajes</h2>
+    <a asp-page="/RegistrarViaje" class="btn btn-success">Registrar nuevo viaje</a>
+</div>
 
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Camión</th>
-            <th>Fecha</th>
-            <th>Destino</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
+@if (Model.Viajes.Count == 0)
+{
+    <div class="alert alert-info">Todavía no hay viajes registrados.</div>
+}
+else
+{
+    <div class="d-md-none">
         @foreach (var viaje in Model.Viajes)
         {
-            <tr>
-                <td>@viaje.id</td>
-                <td>@viaje.camion?.Marca @viaje.camion?.Modelo</td>
-                <td>@viaje.fecha.ToString("yyyy-MM-dd")</td>
-                <td>@viaje.destino</td>
-                <td>@viaje.estado</td>
-                <td>
-                    <a asp-page="/ActualizarViaje" asp-route-id="@viaje.id" class="btn btn-sm btn-warning">Actualizar Estado</a>
-                </td>
-            </tr>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="h5">@viaje.destino</h2>
+                    <p class="mb-1">@viaje.camion?.Marca @viaje.camion?.Modelo</p>
+                    <p class="mb-1">@viaje.fecha.ToString("yyyy-MM-dd")</p>
+                    <p class="mb-3"><strong>@viaje.estado</strong></p>
+                    <a asp-page="/ActualizarViaje" asp-route-id="@viaje.id" class="btn btn-warning">Actualizar estado</a>
+                </div>
+            </div>
         }
-    </tbody>
-</table>
+    </div>
 
-
-<a asp-page="/RegistrarViaje" class="btn btn-success mt-3">Registrar Nuevo Viaje</a>
+    <div class="table-responsive d-none d-md-block">
+        <table class="table table-bordered table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Camión</th>
+                    <th>Fecha</th>
+                    <th>Destino</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var viaje in Model.Viajes)
+                {
+                    <tr>
+                        <td>@viaje.id</td>
+                        <td>@viaje.camion?.Marca @viaje.camion?.Modelo</td>
+                        <td>@viaje.fecha.ToString("yyyy-MM-dd")</td>
+                        <td>@viaje.destino</td>
+                        <td>@viaje.estado</td>
+                        <td>
+                            <a asp-page="/ActualizarViaje" asp-route-id="@viaje.id" class="btn btn-sm btn-warning">Actualizar estado</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

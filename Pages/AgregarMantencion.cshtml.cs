@@ -64,7 +64,27 @@ namespace MantencionCamiones.Pages
                 return NotFound();
             }
 
+            if (camionExistente.Estado == EstadosCamion.EnViaje)
+            {
+                Camion = camionExistente;
+                ModelState.AddModelError(string.Empty, "No se puede registrar una mantención mientras el camión está en viaje.");
+                return Page();
+            }
+
+            if (Mantencion.Fecha == default)
+            {
+                Camion = camionExistente;
+                ModelState.AddModelError("Mantencion.Fecha", "Indica la fecha de la mantención.");
+                return Page();
+            }
+
             _context.Mantenciones.Add(Mantencion);
+
+            if (camionExistente.Estado == EstadosCamion.Disponible)
+            {
+                camionExistente.Estado = EstadosCamion.EnReparacion;
+            }
+
             _context.SaveChanges();
 
             MensajeExito = "¡Mantención guardada con éxito!";
