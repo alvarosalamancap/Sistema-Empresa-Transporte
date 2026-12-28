@@ -1,58 +1,58 @@
 ﻿@page
 @model RegistrarViajeModel
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-
 @{
     ViewData["Title"] = "Registrar viaje";
 }
 
-<h2>Registrar viaje</h2>
+<header class="page-head">
+    <div>
+        <p class="page-kicker">Transporte</p>
+        <h1 class="page-title">Registrar viaje</h1>
+        <p class="page-lead">Solo se pueden despachar camiones disponibles. Al guardar, la unidad queda en viaje.</p>
+    </div>
+</header>
 
 @if (Model.CamionesDisponibles.Count == 0)
 {
-    <div class="alert alert-warning">No hay camiones disponibles para registrar un viaje.</div>
+    <div class="notice notice-warn">No hay camiones disponibles para registrar un viaje.</div>
 }
 
-<form method="post" onsubmit="return confirmarRegistro();">
+<form method="post" class="form-panel" onsubmit="return confirmarRegistro();">
     <div asp-validation-summary="All" class="text-danger"></div>
 
-    <div class="form-group">
-        <label asp-for="viaje.camion_id" class="control-label">Camión</label>
-        <select asp-for="viaje.camion_id" asp-items="Model.CamionesDisponibles" class="form-control">
-            <option value="">Selecciona un camión</option>
-        </select>
-        <span asp-validation-for="viaje.camion_id" class="text-danger"></span>
+    <div class="form-grid">
+        <div class="field">
+            <label asp-for="viaje.camion_id" class="form-label">Camión</label>
+            <select asp-for="viaje.camion_id" asp-items="Model.CamionesDisponibles" class="form-select">
+                <option value="">Selecciona un camión</option>
+            </select>
+            <span asp-validation-for="viaje.camion_id" class="text-danger"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="viaje.destino" class="form-label">Destino</label>
+            <input asp-for="viaje.destino" class="form-control" />
+            <span asp-validation-for="viaje.destino" class="text-danger"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="viaje.fecha" class="form-label">Fecha</label>
+            <input asp-for="viaje.fecha" class="form-control" type="date" />
+            <span asp-validation-for="viaje.fecha" class="text-danger"></span>
+        </div>
     </div>
 
-    <div class="form-group">
-        <label asp-for="viaje.destino" class="control-label"></label>
-        <input asp-for="viaje.destino" class="form-control" oninput="console.log('Destino ingresado:', this.value)" />
-        <span asp-validation-for="viaje.destino" class="text-danger"></span>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary" disabled="@(Model.CamionesDisponibles.Count == 0)">Registrar viaje</button>
+        <a asp-page="/ListarViajes" class="btn btn-secondary">Volver</a>
     </div>
-
-    <div class="form-group">
-        <label asp-for="viaje.fecha" class="control-label"></label>
-        <input asp-for="viaje.fecha" class="form-control" type="date" onchange="console.log('Fecha seleccionada:', this.value)" />
-        <span asp-validation-for="viaje.fecha" class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary" disabled="@(Model.CamionesDisponibles.Count == 0)">Registrar viaje</button>
-    <a asp-page="/ListarViajes" class="btn btn-secondary">Volver</a>
 </form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script>
         function confirmarRegistro() {
-            console.log("🟡 Confirmación mostrada al usuario");
-            const confirmado = confirm("¿Estás seguro de que deseas registrar este viaje?");
-            if (confirmado) {
-                console.log("✅ Usuario confirmó el registro");
-            } else {
-                console.log("❌ Usuario canceló el registro");
-            }
-            return confirmado;
+            return confirm("¿Confirmas el registro de este viaje?");
         }
     </script>
 }
-

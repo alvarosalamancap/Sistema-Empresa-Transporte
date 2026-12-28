@@ -1,33 +1,38 @@
 ﻿@page "{id:int}"
 @model ActualizarViajeModel
 @{
-    ViewData["Title"] = "Actualizar estado del viaje";
+    ViewData["Title"] = "Actualizar viaje";
 }
 
-<h2>Actualizar estado del viaje</h2>
+<header class="page-head">
+    <div>
+        <p class="page-kicker">Transporte</p>
+        <h1 class="page-title">Actualizar viaje</h1>
+        <p class="page-lead">Cambia el estado del despacho. Al terminarlo, el camión vuelve a disponible si no tiene otro viaje abierto.</p>
+    </div>
+</header>
 
-<form method="post">
+<form method="post" class="form-panel">
     <div asp-validation-summary="All" class="text-danger"></div>
     <input type="hidden" asp-for="viaje.id" />
 
-    <div class="mb-3">
-        <label class="form-label">Camión</label>
-        <input class="form-control" value="@Model.viaje.camion?.Marca @Model.viaje.camion?.Modelo" disabled />
+    <div class="identity-block">
+        <strong>@Model.viaje.destino</strong>
+        <span class="muted">@Model.viaje.camion?.Marca @Model.viaje.camion?.Modelo · @Model.viaje.fecha.ToString("dd MMM yyyy")</span>
     </div>
 
-    <div class="mb-3">
-        <label class="form-label">Destino</label>
-        <input class="form-control" value="@Model.viaje.destino" disabled />
+    <div class="form-grid">
+        <div class="field">
+            <label asp-for="viaje.estado" class="form-label">Estado</label>
+            <select asp-for="viaje.estado" class="form-select" required>
+                <option value="Iniciado">Iniciado</option>
+                <option value="Terminado">Terminado</option>
+            </select>
+        </div>
     </div>
 
-    <div class="mb-3">
-        <label asp-for="viaje.estado" class="form-label">Estado</label>
-        <select asp-for="viaje.estado" class="form-select" required>
-            <option value="Iniciado">Iniciado</option>
-            <option value="Terminado">Terminado</option>
-        </select>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Actualizar</button>
+        <a asp-page="/ListarViajes" class="btn btn-secondary">Volver</a>
     </div>
-
-    <button type="submit" class="btn btn-primary">Actualizar</button>
-    <a asp-page="/ListarViajes" class="btn btn-secondary">Volver</a>
 </form>

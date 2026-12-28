@@ -1,43 +1,51 @@
 ﻿@page
 @model ListarViajesModel
 @{
-    ViewData["Title"] = "Lista de viajes";
+    ViewData["Title"] = "Viajes";
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h2 class="mb-0">Lista de viajes</h2>
-    <a asp-page="/RegistrarViaje" class="btn btn-success">Registrar nuevo viaje</a>
-</div>
+<header class="page-head">
+    <div>
+        <p class="page-kicker">Transporte</p>
+        <h1 class="page-title">Viajes</h1>
+        <p class="page-lead">Sigue los despachos abiertos y cierra los viajes cuando la unidad regresa.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-primary" asp-page="/RegistrarViaje">Registrar viaje</a>
+    </div>
+</header>
 
 @if (Model.Viajes.Count == 0)
 {
-    <div class="alert alert-info">Todavía no hay viajes registrados.</div>
+    <div class="empty-state">
+        <h2>Todavía no hay viajes</h2>
+        <p>Registra un despacho con un camión disponible.</p>
+        <a class="btn btn-primary" asp-page="/RegistrarViaje">Registrar viaje</a>
+    </div>
 }
 else
 {
-    <div class="d-md-none">
+    <div class="stack-list">
         @foreach (var viaje in Model.Viajes)
         {
-            <div class="card mb-3">
-                <div class="card-body">
-                    <h2 class="h5">@viaje.destino</h2>
-                    <p class="mb-1">@viaje.camion?.Marca @viaje.camion?.Modelo</p>
-                    <p class="mb-1">@viaje.fecha.ToString("yyyy-MM-dd")</p>
-                    <p class="mb-3"><strong>@viaje.estado</strong></p>
-                    <a asp-page="/ActualizarViaje" asp-route-id="@viaje.id" class="btn btn-warning">Actualizar estado</a>
+            <article class="stack-card">
+                <h2>@viaje.destino</h2>
+                <p class="muted">@viaje.camion?.Marca @viaje.camion?.Modelo · @viaje.fecha.ToString("dd MMM yyyy")</p>
+                <p><partial name="_Estado" model="viaje.estado" /></p>
+                <div class="row-actions">
+                    <a asp-page="/ActualizarViaje" asp-route-id="@viaje.id" class="btn btn-primary btn-sm">Actualizar estado</a>
                 </div>
-            </div>
+            </article>
         }
     </div>
 
-    <div class="table-responsive d-none d-md-block">
-        <table class="table table-bordered table-striped align-middle">
+    <div class="ledger-wrap ledger-desktop">
+        <table class="ledger">
             <thead>
                 <tr>
-                    <th>ID</th>
+                    <th>Destino</th>
                     <th>Camión</th>
                     <th>Fecha</th>
-                    <th>Destino</th>
                     <th>Estado</th>
                     <th>Acciones</th>
                 </tr>
@@ -46,13 +54,15 @@ else
                 @foreach (var viaje in Model.Viajes)
                 {
                     <tr>
-                        <td>@viaje.id</td>
-                        <td>@viaje.camion?.Marca @viaje.camion?.Modelo</td>
-                        <td>@viaje.fecha.ToString("yyyy-MM-dd")</td>
-                        <td>@viaje.destino</td>
-                        <td>@viaje.estado</td>
                         <td>
-                            <a asp-page="/ActualizarViaje" asp-route-id="@viaje.id" class="btn btn-sm btn-warning">Actualizar estado</a>
+                            <div class="unit-name">@viaje.destino</div>
+                            <div class="unit-meta">Viaje @viaje.id</div>
+                        </td>
+                        <td>@viaje.camion?.Marca @viaje.camion?.Modelo</td>
+                        <td class="num">@viaje.fecha.ToString("dd MMM yyyy")</td>
+                        <td><partial name="_Estado" model="viaje.estado" /></td>
+                        <td>
+                            <a asp-page="/ActualizarViaje" asp-route-id="@viaje.id" class="btn btn-secondary btn-sm">Actualizar estado</a>
                         </td>
                     </tr>
                 }

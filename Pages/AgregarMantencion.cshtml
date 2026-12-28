@@ -1,29 +1,44 @@
 ﻿@page "{camionId:int}"
 @model MantencionCamiones.Pages.AgregarMantencionModel
 @{
-    ViewData["Title"] = "Agregar Mantención";
+    ViewData["Title"] = "Agregar mantención";
 }
 
-<h2>Agregar Mantención para Camión @Model.Camion.Marca @Model.Camion.Modelo</h2>
+<header class="page-head">
+    <div>
+        <p class="page-kicker">Mantención</p>
+        <h1 class="page-title">Nueva mantención</h1>
+        <p class="page-lead">Registra el trabajo realizado sobre @Model.Camion.Marca @Model.Camion.Modelo.</p>
+    </div>
+</header>
 
-<form method="post">
+<form method="post" class="form-panel">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <input type="hidden" asp-for="Mantencion.CamionId" />
 
-    <div class="form-group">
-        <label asp-for="Mantencion.Fecha">Fecha</label>
-        <input asp-for="Mantencion.Fecha" type="date" class="form-control" />
-        <span asp-validation-for="Mantencion.Fecha" class="text-danger"></span>
+    <div class="identity-block">
+        <strong>@Model.Camion.Marca @Model.Camion.Modelo</strong>
+        <span class="muted">Unidad @Model.Camion.Id · <partial name="_Estado" model="Model.Camion.Estado" /></span>
     </div>
 
-    <div class="form-group">
-        <label asp-for="Mantencion.Observacion">Observación</label>
-        <textarea asp-for="Mantencion.Observacion" class="form-control"></textarea>
-        <span asp-validation-for="Mantencion.Observacion" class="text-danger"></span>
+    <div class="form-grid">
+        <div class="field">
+            <label asp-for="Mantencion.Fecha" class="form-label">Fecha</label>
+            <input asp-for="Mantencion.Fecha" type="date" class="form-control" />
+            <span asp-validation-for="Mantencion.Fecha" class="text-danger"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Mantencion.Observacion" class="form-label">Observación</label>
+            <textarea asp-for="Mantencion.Observacion" class="form-control"></textarea>
+            <span asp-validation-for="Mantencion.Observacion" class="text-danger"></span>
+        </div>
     </div>
 
-    <button type="submit" class="btn btn-primary">Guardar cambios</button>
-    <a asp-page="/ListadoCamiones" class="btn btn-secondary">Volver al listado</a>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Guardar mantención</button>
+        <a asp-page="/ListarMantenciones" asp-route-camionId="@Model.Camion.Id" class="btn btn-secondary">Volver</a>
+    </div>
 </form>
 
 @section Scripts {

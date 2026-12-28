@@ -1,89 +1,106 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Sistema de Mantención de Camiones";
+    ViewData["Title"] = "Mesa de despacho";
 }
 
-<style>
-    body {
-        background-color: #e6f0ff; /* Azul claro */
-        color: #000000;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        margin: 0;
-    }
+<header class="page-head">
+    <div>
+        <p class="page-kicker">Mesa de despacho</p>
+        <h1 class="page-title">Estado de la flota</h1>
+        <p class="page-lead">Control de unidades, mantenciones y viajes desde un solo tablero operativo.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-secondary" asp-page="/AgregarCamion">Agregar camión</a>
+        <a class="btn btn-primary" asp-page="/RegistrarViaje">Registrar viaje</a>
+    </div>
+</header>
 
-    .home-hero {
-        background-color: #003366;
-        color: white;
-        padding: 30px 16px;
-        text-align: center;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-
-        .home-hero h1 {
-            margin: 0;
-            font-size: 2.5rem;
-        }
-
-    .main-content {
-        text-align: center;
-        padding: 60px 20px;
-    }
-
-        .main-content h2 {
-            color: #003366;
-            font-size: 2rem;
-            margin-bottom: 15px;
-        }
-
-        .main-content p {
-            color: #333333;
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 40px;
-        }
-
-    .btn-custom {
-        background-color: #003366;
-        color: white;
-        border: none;
-        padding: 15px 35px;
-        font-size: 18px;
-        border-radius: 8px;
-        text-decoration: none;
-        margin: 10px;
-        display: inline-block;
-        transition: background-color 0.3s ease, transform 0.2s ease;
-    }
-
-        .btn-custom:hover {
-            background-color: #002244;
-            transform: scale(1.05);
-            color: white;
-        }
-
-    @@media (max-width: 600px) {
-        .btn-custom {
-            width: 80%;
-            font-size: 16px;
-        }
-
-        .home-hero h1 {
-            font-size: 1.8rem;
-        }
-    }
-</style>
-
-<section class="home-hero">
-    <h1>Sistema de Mantención de Camiones</h1>
+<section class="metrics" aria-label="Indicadores de flota">
+    <article class="metric">
+        <p class="metric-label">Unidades</p>
+        <p class="metric-value">@Model.TotalCamiones</p>
+        <p class="metric-note">Camiones registrados</p>
+    </article>
+    <article class="metric">
+        <p class="metric-label">Disponibles</p>
+        <p class="metric-value">@Model.Disponibles</p>
+        <p class="metric-note">Listos para despacho</p>
+    </article>
+    <article class="metric">
+        <p class="metric-label">En viaje</p>
+        <p class="metric-value">@Model.EnViaje</p>
+        <p class="metric-note">@Model.ViajesAbiertos viajes iniciados</p>
+    </article>
+    <article class="metric">
+        <p class="metric-label">Fuera de servicio</p>
+        <p class="metric-value">@Model.EnTaller</p>
+        <p class="metric-note">Malos o en reparación</p>
+    </article>
 </section>
 
-<div class="main-content">
-    <h2>Bienvenido al sistema</h2>
-    <p>Administra tus camiones, realiza mantenciones y controla su estado de manera eficiente.</p>
+<div class="desk-grid">
+    <section class="panel">
+        <div class="panel-head">
+            <h2 class="panel-title">Viajes recientes</h2>
+            <a asp-page="/ListarViajes">Ver todos</a>
+        </div>
+        @if (Model.ViajesRecientes.Count == 0)
+        {
+            <div class="panel-body">
+                <p class="panel-empty">Todavía no hay viajes registrados.</p>
+            </div>
+        }
+        else
+        {
+            <ul class="work-list">
+                @foreach (var viaje in Model.ViajesRecientes)
+                {
+                    <li>
+                        <div>
+                            <strong>@viaje.destino</strong>
+                            <span>@(viaje.camion?.Marca) @(viaje.camion?.Modelo) · @viaje.fecha.ToString("dd MMM yyyy")</span>
+                        </div>
+                        <partial name="_Estado" model="viaje.estado" />
+                    </li>
+                }
+            </ul>
+        }
+    </section>
 
-    <a class="btn-custom" href="/ListadoCamiones">Ir al Listado de Camiones</a>
-    <a class="btn-custom" href="/AgregarCamion">Agregar Camión</a>
-    <a class="btn-custom" href="/RegistrarViaje">Registrar Viaje</a>
-    <a class="btn-custom" href="/ListarViajes">Ir a Listado de Viajes</a>
+    <section class="panel">
+        <div class="panel-head">
+            <h2 class="panel-title">Unidades en taller</h2>
+            <a asp-page="/ListadoCamiones">Ver flota</a>
+        </div>
+        @if (Model.UnidadesEnTaller.Count == 0)
+        {
+            <div class="panel-body">
+                <p class="panel-empty">No hay unidades fuera de servicio.</p>
+            </div>
+        }
+        else
+        {
+            <ul class="work-list">
+                @foreach (var camion in Model.UnidadesEnTaller)
+                {
+                    <li>
+                        <div>
+                            <strong>@camion.Marca @camion.Modelo</strong>
+                            <span>@camion.Kilometraje.ToString("N0") km</span>
+                        </div>
+                        <partial name="_Estado" model="camion.Estado" />
+                    </li>
+                }
+            </ul>
+        }
+        <div class="panel-head">
+            <h2 class="panel-title">Reglas de operación</h2>
+        </div>
+        <ul class="rule-list">
+            <li>Un camión en viaje no puede recibir una mantención.</li>
+            <li>Al guardar una mantención de una unidad disponible, pasa a reparación.</li>
+            <li>Al registrar un viaje, el camión queda en viaje hasta cerrarlo.</li>
+        </ul>
+    </section>
 </div>

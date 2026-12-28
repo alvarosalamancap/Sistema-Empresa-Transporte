@@ -5,52 +5,63 @@
     ViewData["Title"] = "Editar camión";
 }
 
-<h1>Editar camión</h1>
+<header class="page-head">
+    <div>
+        <p class="page-kicker">Flota</p>
+        <h1 class="page-title">Editar camión</h1>
+        <p class="page-lead">Actualiza el estado y el kilometraje de la unidad.</p>
+    </div>
+</header>
 
 @if (Model.Camion != null)
 {
-    <form method="post" asp-route-id="@Model.Camion.Id">
+    <form method="post" asp-route-id="@Model.Camion.Id" class="form-panel">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
         <input type="hidden" asp-for="Camion.Id" />
 
-        <div class="mb-3">
-            <label class="form-label">Marca</label>
-            <input class="form-control" value="@Model.Camion.Marca" disabled />
+        <div class="identity-block">
+            <strong>@Model.Camion.Marca @Model.Camion.Modelo</strong>
+            <span class="muted">Unidad @Model.Camion.Id · Año @Model.Camion.Anio</span>
         </div>
 
-        <div class="mb-3">
-            <label class="form-label">Modelo</label>
-            <input class="form-control" value="@Model.Camion.Modelo" disabled />
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Camion.Estado" class="form-label">Estado</label>
-            <select asp-for="Camion.Estado" class="form-select">
-                @foreach (var estado in EstadosCamion.Todos)
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="Camion.Estado" class="form-label">Estado</label>
+                <select asp-for="Camion.Estado" class="form-select">
+                    @foreach (var estado in EstadosCamion.Todos)
+                    {
+                        var etiqueta = estado switch
+                        {
+                            EstadosCamion.EnViaje => "En viaje",
+                            EstadosCamion.EnReparacion => "En reparación",
+                            _ => estado
+                        };
+                        <option value="@estado">@etiqueta</option>
+                    }
+                </select>
+                <span asp-validation-for="Camion.Estado" class="text-danger"></span>
+                @if (Model.TieneViajeAbierto)
                 {
-                    <option value="@estado">@estado</option>
+                    <div class="form-text">Este camión tiene un viaje iniciado. El estado debe seguir en viaje hasta terminar ese viaje.</div>
                 }
-            </select>
-            <span asp-validation-for="Camion.Estado" class="text-danger"></span>
-            @if (Model.TieneViajeAbierto)
-            {
-                <div class="form-text">Este camión tiene un viaje iniciado. El estado debe seguir en EnViaje hasta terminar ese viaje.</div>
-            }
+            </div>
+
+            <div class="field">
+                <label asp-for="Camion.Kilometraje" class="form-label">Kilometraje</label>
+                <input asp-for="Camion.Kilometraje" class="form-control" type="number" min="0" />
+                <span asp-validation-for="Camion.Kilometraje" class="text-danger"></span>
+            </div>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="Camion.Kilometraje" class="form-label">Kilometraje</label>
-            <input asp-for="Camion.Kilometraje" class="form-control" type="number" min="0" />
-            <span asp-validation-for="Camion.Kilometraje" class="text-danger"></span>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a asp-page="/ListadoCamiones" class="btn btn-secondary">Volver</a>
         </div>
-
-        <button type="submit" class="btn btn-primary">Guardar cambios</button>
-        <a asp-page="/ListadoCamiones" class="btn btn-secondary">Volver</a>
     </form>
 }
 else
 {
-    <div class="alert alert-danger">Camión no encontrado.</div>
+    <div class="notice notice-bad">Camión no encontrado.</div>
 }
 
 @section Scripts {
